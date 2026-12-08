@@ -5,6 +5,22 @@
  * @returns {string} ví dụ '[Tất cả (6)] · Đang làm (5) · Đã xong (1)'
  */
 function renderTabs(tasks, current) {
-  throw new Error('Chưa làm');
+  const list = Array.isArray(tasks) ? tasks : [];
+  const total = list.length;
+  const doneCount = list.filter(t => t && t.done === true).length;
+  const activeCount = total - doneCount;
+
+  const normalized = typeof current === 'string' ? current.trim().toLowerCase() : '';
+  const selected = normalized === 'active' || normalized === 'done' ? normalized : 'all';
+
+  const tabs = [
+    ['all', `Tất cả (${total})`],
+    ['active', `Đang làm (${activeCount})`],
+    ['done', `Đã xong (${doneCount})`],
+  ];
+
+  return tabs
+    .map(([key, label]) => (key === selected ? `[${label}]` : label))
+    .join(' · ');
 }
 module.exports = { renderTabs };

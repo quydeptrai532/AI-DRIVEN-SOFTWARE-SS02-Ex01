@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `2287d3a` | Auto | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `node -e` với `' Done '`, `done: 'false'`, `done: 1`, `null` đều đúng và trả mảng mới |
 | 2 | B | `dcc423a` | Auto | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa `src/report.js`; 2 test phần B, 3 test phần A và 4 test cũ qua; thử `node -e` lúc `00:30 08/12` ở giờ máy, `UTC`, `America/New_York` đều ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }` và ném `Thời điểm không hợp lệ` khi `now` sai |
 | 3 | C | `1bede5b` | Auto | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thay thân `renameTask` ở `src/tasks.js`; 3 test phần C, 9 test trước đều qua; thử `node -e` với chuỗi rỗng/khoảng trắng, đúng 60 và >60 ký tự, mã không tồn tại đều đúng và giữ nguyên danh sách gốc |
+| - | D | `623e7cb` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Tự viết `renderTabs` trong `src/tabs.js` không dùng agent; toàn bộ 14/14 test qua; thử `node -e` với `'ACTIVE'`, `'  Done '`, `null`, `done: 'false'`, `done: 1` và mảng rỗng đều đúng định dạng |
 
 ## Yêu cầu đã gửi
 
