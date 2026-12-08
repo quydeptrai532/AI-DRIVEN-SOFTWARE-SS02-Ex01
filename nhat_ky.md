@@ -5,6 +5,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 | 1 | A | `2287d3a` | Auto | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `node -e` với `' Done '`, `done: 'false'`, `done: 1`, `null` đều đúng và trả mảng mới |
+| 2 | B | `dcc423a` | Auto | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ sửa `src/report.js`; 2 test phần B, 3 test phần A và 4 test cũ qua; thử `node -e` lúc `00:30 08/12` ở giờ máy, `UTC`, `America/New_York` đều ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }` và ném `Thời điểm không hợp lệ` khi `now` sai |
 
 ## Yêu cầu đã gửi
 
@@ -19,4 +20,15 @@ Chỉ sửa tệp src/filters.js (không sửa tệp nào khác, không chạy g
 - Nếu status là chuỗi, bỏ khoảng trắng hai đầu và không phân biệt hoa thường (' Done ' như 'done').
 - 'done' trả việc đã xong; 'active' trả việc chưa xong; 'all' hoặc bất kỳ giá trị nào khác (kể cả undefined, null, số) trả toàn bộ việc trong mảng mới và không báo lỗi.
 - Giữ nguyên hai hàm todayLocal, overdue và module.exports hiện có.
+```
+
+### Lượt 2
+
+```text
+Chỉ sửa tệp src/report.js (không sửa tệp nào khác, không chạy git commit). Viết hàm countOverdueByAssignee(tasks, now) theo đúng các quy tắc:
+- Nếu now không phải đối tượng Date hợp lệ (ví dụ undefined, null, chuỗi, số, hoặc Invalid Date) thì ném Error('Thời điểm không hợp lệ').
+- Tính ngày hôm nay theo giờ máy từ now (dạng YYYY-MM-DD dùng getFullYear, getMonth + 1, getDate), bảo đảm đúng ở mọi múi giờ của máy.
+- Việc quá hạn là việc chưa xong (done !== true) và có due là chuỗi dạng YYYY-MM-DD nhỏ hơn ngày hôm nay (due đúng hôm nay chưa quá hạn; due là null, rỗng, chỉ có khoảng trắng hoặc thiếu due thì bỏ qua).
+- Chuẩn hóa tên người phụ trách bằng cách bỏ khoảng trắng hai đầu; nếu null, rỗng, chỉ có khoảng trắng hoặc thiếu assignee thì dùng 'Chưa giao'.
+- Trả về object thường {} đếm số việc quá hạn theo từng người (chỉ gồm người có ít nhất 1 việc quá hạn; không có ai thì trả {}); không sửa tasks hay phần tử bên trong; không dùng thư viện ngoài.
 ```
